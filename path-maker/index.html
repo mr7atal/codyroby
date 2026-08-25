@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/><meta name="theme-color" content="#090822"/><title>CodyRoby: Path Maker</title><link rel="stylesheet" href="./style.css"/></head>
+<body><main id="app">
+  <header class="topbar"><div class="brand"><span class="logo">CR</span><div><small>DESIGN • CODE • PLAY</small><strong>CodyRoby <i>Path Maker</i></strong></div></div><nav class="mode-nav" aria-label="Game mode"><a href="../stars/index.html">★ STAR MISSIONS</a><a class="active" href="../path-maker/index.html">⌁ PATH MAKER</a></nav><div class="stats"><div><small>MODE</small><b id="mode-label">PATH DESIGN</b></div><button id="sound" aria-label="Toggle sound">♪</button></div></header>
+  <section class="game-shell"><div id="game" aria-label="Interactive path board"></div>
+    <aside class="mission">
+      <div class="eyebrow" id="phase">STEP 1 • DESIGNER</div><h1 id="mission-title">Draw a challenge</h1><p id="mission-text">Click adjacent tiles to draw a route. The first tile is Roby’s start; the last is the goal.</p>
+      <div id="designer-tools" class="designer-tools"><div class="path-readout"><span>PATH LENGTH</span><b id="path-count">0 tiles</b></div><button id="undo-path" class="tool-button">↶ UNDO TILE</button><button id="clear-path" class="tool-button">× CLEAR</button><button id="lock-path" class="lock-button">🔒 LOCK PATH & PLAY</button></div>
+      <div id="player-tools" class="hidden">
+        <div class="program-head"><span>YOUR PROGRAM</span><button id="clear-program">CLEAR</button></div><div id="program" class="program" aria-live="polite"><span class="empty">Add commands here</span></div>
+        <div class="commands"><button class="command forward" data-command="forward"><span>↑</span>FORWARD<kbd>W</kbd></button><button class="command left" data-command="left"><span>↶</span>TURN LEFT<kbd>A</kbd></button><button class="command right" data-command="right"><span>↷</span>TURN RIGHT<kbd>D</kbd></button></div>
+        <button id="run" class="run"><span>▶</span> RUN PROGRAM <em id="count">0 / 30</em></button><button id="edit-path" class="edit-path">✎ EDIT THE PATH</button>
+      </div>
+      <div class="tip"><b>HOW IT WORKS</b><span id="tip-text">Build one connected path—no diagonal jumps.</span></div>
+    </aside>
+  </section>
+  <div id="toast" class="toast" role="status"></div>
+  <div id="modal" class="modal hidden"><div class="modal-card"><div class="burst">✓</div><small>PATH COMPLETE</small><h2>Perfect program!</h2><div class="rating">★★★</div><p>Roby followed the designer’s path from start to finish.</p><button id="play-again">PLAY AGAIN <span>↻</span></button></div></div>
+</main><script src="./phaser.min.js"></script><script src="./standalone.js"></script></body></html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/><meta name="theme-color" content="#090822"/><title>CodyRoby: Neon Circuit</title><link rel="stylesheet" href="./style.css"/></head>
+  <body>
+    <main id="app">
+      <header class="topbar">
+        <div class="brand"><span class="logo">CR</span><div><small>CODE THE PATH</small><strong>CodyRoby <i>Neon Circuit</i></strong></div></div>
+        <nav class="mode-nav" aria-label="Game mode"><a class="active" href="../stars/index.html">★ STAR MISSIONS</a><a href="../path-maker/index.html">⌁ PATH MAKER</a></nav>
+        <div class="stats"><div><small>LEVEL</small><b id="level">1/6</b></div><div><small>STARS</small><b id="stars">0</b></div><button id="sound" aria-label="Toggle sound">♪</button></div>
+      </header>
+      <section class="game-shell">
+        <div id="game" aria-label="CodyRoby game board"></div>
+        <aside class="mission">
+          <div class="eyebrow">CURRENT MISSION</div><h1 id="mission-title">Wake the Circuit</h1><p id="mission-text">Guide Roby to the energy core. Build a program, then run it!</p>
+          <div class="program-head"><span>YOUR PROGRAM</span><button id="clear">CLEAR</button></div>
+          <div id="program" class="program" aria-live="polite"><span class="empty">Drop commands here</span></div>
+          <div class="commands" aria-label="Programming commands">
+            <button class="command forward" data-command="forward"><span>↑</span>FORWARD<kbd>W</kbd></button>
+            <button class="command left" data-command="left"><span>↶</span>TURN LEFT<kbd>A</kbd></button>
+            <button class="command right" data-command="right"><span>↷</span>TURN RIGHT<kbd>D</kbd></button>
+          </div>
+          <button id="run" class="run"><span>▶</span> RUN PROGRAM <em id="count">0 / 20</em></button>
+          <div class="tip"><b>PRO TIP</b><span>Plan with the direction arrow under Roby.</span></div>
+        </aside>
+      </section>
+      <div id="toast" class="toast" role="status"></div>
+      <div id="modal" class="modal hidden"><div class="modal-card"><div class="burst">★</div><small>MISSION COMPLETE</small><h2>Brilliant code!</h2><div id="rating" class="rating">★★★</div><p id="result"></p><button id="next">NEXT CIRCUIT <span>→</span></button></div></div>
+    </main>
+    <script src="./phaser.min.js"></script>
+    <script src="./standalone.js"></script>
+  </body>
+</html>
